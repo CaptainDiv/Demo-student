@@ -78,3 +78,36 @@ Troubleshooting Tips
 - Verify CLI argument types and quoting.
 - Check your client network and gas status.
 */
+
+module task_one::student_object;
+
+use std::string;
+
+public struct Student has key, store {
+    id: UID,
+    name: string::String,
+    department: string::String,
+    faculty: string::String,
+}
+
+#[allow(lint(public_entry))]
+public entry fun mint_demo(ctx: &mut TxContext) {
+    let student = Student {
+        id: object::new(ctx),
+        name: b"Captain".to_string(),
+        department: b"Mechatronics".to_string(),
+        faculty: b"Engineering".to_string(),
+    };
+    transfer::public_transfer(student, ctx.sender());
+}
+
+#[allow(lint(public_entry))]
+public entry fun mint_with_values(name: vector<u8>, department: vector<u8>, faculty: vector<u8>, ctx: &mut TxContext) {
+    let student = Student {
+        id: object::new(ctx),
+        name: string::utf8(name),
+        department: string::utf8(department),
+        faculty: string::utf8(faculty),
+    };
+    transfer::public_transfer(student, ctx.sender());
+}
